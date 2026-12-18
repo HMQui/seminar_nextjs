@@ -1,0 +1,7 @@
+{
+  "name": "bench",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build-all.mjs", "run": "node run.mjs", "report": "node report.mjs" },
+  "devDependencies": { "autocannon": "^8.0.0", "lighthouse": "^13.0.0" }
+}

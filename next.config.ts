@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
+// cacheComponents is off on purpose: the demo shows classic SSG/SSR/ISR route config.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

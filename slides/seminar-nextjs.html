@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Next.js — Slide seminar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#05050a;color:#f4f4f8;font-family:Calibri,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:#0b0b14;background-image:radial-gradient(700px 360px at 10% -10%,rgba(139,92,246,.25),transparent),radial-gradient(600px 360px at 100% 0,rgba(34,211,238,.15),transparent);overflow:hidden}
+.slide{position:absolute;inset:0;padding:64px 80px;display:none;flex-direction:column}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font-size:46px;font-weight:800;margin-bottom:36px;letter-spacing:-.5px}
+h3{font-size:25px;margin-bottom:10px}
+p,li,td{font-size:22px;line-height:1.45;color:#c9c9d8}
+.grid{display:grid;gap:22px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
+.card{background:#171726;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px}
+.vi{color:#a78bfa}.cy{color:#22d3ee}
+.grad{background:linear-gradient(90deg,#a78bfa,#22d3ee 60%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.center{margin:auto 0;text-align:left}
+.big{font-size:128px;font-weight:900;line-height:1;letter-spacing:-3px}
+.sub{font-size:34px;margin-top:20px;color:#a1a1b5}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:6px 18px;font-size:20px;color:#c9c9d8;margin-bottom:28px}
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+th{text-align:left;font-size:20px;color:#a78bfa;padding:6px 20px;text-transform:uppercase;letter-spacing:1px}
+td{background:#171726;padding:15px 20px}td:first-child{border-radius:12px 0 0 12px}td:last-child{border-radius:0 12px 12px 0}
+td.first{font-weight:700;color:#fff;font-family:Consolas,monospace}
+.note{margin-top:24px;font-size:21px;color:#fbbf24}
+ul{list-style:none}.card li{padding:6px 0 6px 28px;position:relative}.card li:before{content:"";position:absolute;left:0;top:17px;width:10px;height:10px;border-radius:50%;background:#8b5cf6}
+.big-list li{font-size:26px;padding:14px 0 14px 34px;position:relative;color:#e7e7ee}.big-list li:before{content:"";position:absolute;left:0;top:26px;width:12px;height:12px;border-radius:50%;background:#22d3ee}
+pre{background:#000;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:22px;font:18px/1.5 Consolas,monospace;color:#c9d1ff;white-space:pre-wrap}
+.bar{display:grid;grid-template-columns:100px 1fr 70px;align-items:center;gap:12px;margin:16px 0;font-size:21px}
+.track{height:22px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}.track i{display:block;height:100%;border-radius:99px}
+i.v{background:linear-gradient(90deg,#8b5cf6,#c4b5fd)}i.c{background:linear-gradient(90deg,#06b6d4,#67e8f9)}.bar b{text-align:right}
+.stat b{display:block;font-size:76px;line-height:1.1}.stat span{font-size:21px;color:#c9c9d8}
+.links{margin-top:34px}.links li{font-size:26px;color:#22d3ee;padding:6px 0}
+#bar{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,#8b5cf6,#22d3ee);transition:width .3s}
+#num{position:absolute;right:28px;bottom:16px;font-size:18px;color:#6b6b80}
+#notes{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.88);padding:18px 80px 26px;font-size:21px;color:#fde68a;display:none;border-top:1px solid #fbbf24}
+#help{position:absolute;left:28px;bottom:16px;font-size:15px;color:#4b4b60}
+@media print{@page{size:1280px 720px;margin:0}html,body{overflow:visible;height:auto}#stage{position:static;transform:none!important;height:auto;background:#0b0b14}.slide{display:flex!important;position:relative;height:720px;page-break-after:always;animation:none}#bar,#num,#help,#notes{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<div id="stage">
+<section class="slide on" data-notes="Giới thiệu chủ đề. Mục tiêu: hiểu Next.js làm gì, và khi nào nên (hoặc không nên) dùng, dựa trên số đo thật."><div class="center"><span class="pill">Seminar · React Framework</span><h1 class="big grad">Next.js</h1><p class="sub">Giới thiệu, demo và so sánh bằng số đo thực tế</p></div></section>
+<section class="slide" data-notes="Đây là thứ tự xảy ra với SPA. Mỗi bước nối tiếp nhau nên người dùng phải chờ lâu hơn."><h2>Vấn đề của React thuần (CSR)</h2><div class="grid c3"><div class="card"><h3>1. Nhận HTML rỗng</h3><p>Trình duyệt chỉ nhận &lt;div id="root"&gt;&lt;/div&gt;. Người dùng thấy trang trắng.</p></div><div class="card"><h3>2. Tải và chạy JS</h3><p>Phải tải toàn bộ bundle, chạy React rồi mới biết vẽ gì.</p></div><div class="card"><h3>3. Gọi API rồi mới vẽ</h3><p>Dữ liệu về sau cùng. Công cụ tìm kiếm đơn giản chỉ thấy HTML rỗng.</p></div></div></section>
+<section class="slide" data-notes="Next.js = React + routing + render phía server + tối ưu, đóng gói sẵn."><h2>Next.js là gì?</h2><div class="grid c2"><div class="card"><h3>React framework</h3><p>Bạn vẫn viết component React như cũ.</p></div><div class="card"><h3>Render linh hoạt</h3><p>Chọn SSG, SSR, ISR hay CSR cho từng trang.</p></div><div class="card"><h3>Có sẵn công cụ</h3><p>Routing theo thư mục, tối ưu ảnh và font, SEO, API route.</p></div><div class="card"><h3>Full-stack trong một dự án</h3><p>Giao diện và API cùng một codebase, deploy dễ.</p></div></div></section>
+<section class="slide" data-notes="Phần cốt lõi. Mở demo /rendering/ssg, ssr, isr để F5 cho người nghe thấy khác biệt."><h2>Các chế độ render</h2><table><thead><tr><th>Chế độ</th><th>HTML tạo khi</th><th>Dùng cho</th></tr></thead><tbody><tr><td class="first">SSG</td><td>Lúc build</td><td>Blog, trang giới thiệu, tài liệu</td></tr><tr><td class="first">SSR</td><td>Mỗi request</td><td>Dữ liệu theo người dùng, luôn mới</td></tr><tr><td class="first">ISR</td><td>Build + làm mới định kỳ</td><td>Tin tức, danh sách sản phẩm</td></tr><tr><td class="first">CSR</td><td>Trong trình duyệt</td><td>Dashboard sau đăng nhập</td></tr><tr><td class="first">Streaming</td><td>Gửi từng phần</td><td>Trang có phần dữ liệu chậm</td></tr></tbody></table><p class="note">Chọn riêng cho từng trang, không phải cả dự án.</p></section>
+<section class="slide" data-notes="Không cần react-router. Cấu trúc thư mục chính là bản đồ trang."><h2>App Router: thư mục là đường dẫn</h2><table><thead><tr><th>File</th><th>URL / vai trò</th></tr></thead><tbody><tr><td class="first">app/page.tsx</td><td>/ (trang chủ)</td></tr><tr><td class="first">app/blog/[slug]/page.tsx</td><td>/blog/hello (tham số động)</td></tr><tr><td class="first">app/layout.tsx</td><td>Layout dùng chung, giữ nguyên khi chuyển trang</td></tr><tr><td class="first">app/blog/loading.tsx</td><td>Giao diện chờ tự động</td></tr><tr><td class="first">app/api/hello/route.ts</td><td>/api/hello (API trả JSON)</td></tr></tbody></table><p class="note">Không cần khai báo route: đặt file đúng chỗ là có URL.</p></section>
+<section class="slide" data-notes="Đây là khái niệm khó nhất. Dùng trang /components và DevTools Network để chứng minh."><h2>Server Component và Client Component</h2><div class="grid c2"><div class="card"><h3 class="vi">Server Component (mặc định)</h3><ul><li>Chạy trên server</li><li>Không gửi JS xuống trình duyệt</li><li>Đọc DB hoặc API trực tiếp bằng await</li></ul></div><div class="card"><h3 class="cy">Client Component ("use client")</h3><ul><li>Chạy trong trình duyệt</li><li>Cần cho state, effect, onClick</li><li>Chỉ dùng ở phần thật sự cần tương tác</li></ul></div></div><p class="note">Quy tắc: đặt "use client" ở lá của cây component, càng nhỏ càng tốt.</p></section>
+<section class="slide" data-notes="Hai đoạn code này thay cho cả một lớp API và fetch phía client."><h2>Lấy dữ liệu và Server Actions</h2><div class="grid c2"><ul class="big-list"><li>Server Component dùng await trực tiếp, không cần useEffect</li><li>Server Action: form gọi thẳng hàm trên server</li><li>Không phải viết API route hay fetch</li></ul><pre>// Server Component
+export default async function Page() {
+  const posts = await db.posts.findMany();
+  return &lt;List posts={posts} /&gt;;
+}
+
+// Server Action
+"use server";
+export async function addNote(form) {
+  notes.push(form.get("text"));
+  revalidatePath("/actions");
+}</pre></div></section>
+<section class="slide" data-notes="Không cần đi sâu. Chỉ nhấn mạnh: những thứ này đi kèm sẵn."><h2>Tối ưu có sẵn</h2><div class="grid c3"><div class="card"><h3>next/image</h3><p>Tự đổi kích thước, định dạng WebP/AVIF, lazy-load.</p></div><div class="card"><h3>next/font</h3><p>Font tải sẵn, không giật chữ khi mở trang.</p></div><div class="card"><h3>next/link</h3><p>Prefetch trang kế tiếp, chuyển trang gần như tức thì.</p></div><div class="card"><h3>Metadata API</h3><p>Khai báo title, description, Open Graph cho SEO.</p></div><div class="card"><h3>Middleware / Proxy</h3><p>Chạy trước request: redirect, xác thực, đa ngôn ngữ.</p></div><div class="card"><h3>Turbopack</h3><p>Bundler mới, khởi động và cập nhật khi dev rất nhanh.</p></div></div></section>
+<section class="slide" data-notes="Chạy bản build: npm run build &amp;&amp; npm start. Không chạy dev, vì SSG/ISR chỉ đúng ở bản build."><h2>Demo trực tiếp</h2><div class="grid c3"><div class="card"><h3>/rendering/ssg và /ssr</h3><p>F5 nhiều lần: SSG đứng yên, SSR đổi giờ mỗi lần.</p></div><div class="card"><h3>/rendering/isr</h3><p>Giờ chỉ đổi sau 10 giây.</p></div><div class="card"><h3>/components</h3><p>Server vs Client: so sánh JS trong tab Network.</p></div><div class="card"><h3>/streaming</h3><p>Khối nhanh hiện trước, khối chậm hiện sau 3 giây.</p></div><div class="card"><h3>/actions</h3><p>Gửi form không cần API route.</p></div><div class="card"><h3>/benchmark</h3><p>Số đo thực tế của bốn cách làm web.</p></div></div></section>
+<section class="slide" data-notes="Cùng HTML, CSS và metadata cho cả bốn bản. Chỉ khác cách tạo nội dung."><h2>Đo đạc: so sánh bốn cách làm cùng một trang</h2><table><thead><tr><th>Mã</th><th>Cách làm</th><th>Nội dung được tạo ở</th></tr></thead><tbody><tr><td class="first">A</td><td>HTML tĩnh</td><td>Lúc build (ghi sẵn vào file HTML)</td></tr><tr><td class="first">B</td><td>React SPA (Vite)</td><td>Trình duyệt, sau khi gọi API</td></tr><tr><td class="first">C</td><td>Next.js SSG</td><td>Lúc build</td></tr><tr><td class="first">D</td><td>Next.js SSR</td><td>Server, mỗi request</td></tr></tbody></table><p class="note">Trang 50 sản phẩm, backend giả chậm 500 ms. Lighthouse 5 lần (trung vị), mạng giả lập giống Fast 4G, CPU chậm 4 lần.</p></section>
+<section class="slide" data-notes="HTML tĩnh nhanh nhất. SSG gần bằng nhưng mang thêm JS. SSR chậm vì phải chờ backend 500 ms."><h2>Kết quả: tốc độ và dung lượng JS</h2><div class="grid c2"><div class="card"><h3>LCP (ms), thấp hơn là tốt hơn</h3>
+    <div class="bar"><span>A HTML</span><div class="track"><i class="v" style="width:46.038863976083704%"></i></div><b>308</b></div>
+    <div class="bar"><span>B SPA</span><div class="track"><i class="v" style="width:87.4439461883408%"></i></div><b>585</b></div>
+    <div class="bar"><span>C SSG</span><div class="track"><i class="v" style="width:50.074738415545596%"></i></div><b>335</b></div>
+    <div class="bar"><span>D SSR</span><div class="track"><i class="v" style="width:100%"></i></div><b>669</b></div></div><div class="card"><h3>JS tải về (KB), thấp hơn là tốt hơn</h3>
+    <div class="bar"><span>A HTML</span><div class="track"><i class="c" style="width:2%"></i></div><b>0</b></div>
+    <div class="bar"><span>B SPA</span><div class="track"><i class="c" style="width:50%"></i></div><b>68</b></div>
+    <div class="bar"><span>C SSG</span><div class="track"><i class="c" style="width:100%"></i></div><b>136</b></div>
+    <div class="bar"><span>D SSR</span><div class="track"><i class="c" style="width:100%"></i></div><b>136</b></div></div></div><p class="note">LCP = lúc hiện nội dung chính.</p></section>
+<section class="slide" data-notes="Lưu ý quan trọng: điểm SEO 100 không chứng minh SPA tốt cho SEO."><h2>Kết quả: SEO và chịu tải</h2><div class="grid c2"><div class="card stat"><b class="grad">Không</b><span>React SPA: nội dung có trong HTML thô?</span></div><div class="card stat"><b class="grad">Có</b><span>Next.js SSG và SSR: nội dung có sẵn trong HTML</span></div><div class="card stat"><b class="grad">1706</b><span>Next.js SSG: request/giây</span></div><div class="card stat"><b class="grad">184</b><span>Next.js SSR: request/giây (backend chậm 500 ms)</span></div></div><p class="note">Điểm SEO của Lighthouse là 100 cho cả bốn bản, nên điểm này không phát hiện được HTML rỗng của SPA.</p></section>
+<section class="slide" data-notes="Nói thẳng điều này: số đo không phải lúc nào cũng có lợi cho Next.js, và chính điều đó làm kết luận đáng tin."><h2>Rút ra từ số đo</h2><div class="grid c2"><div class="card"><h3>HTML tĩnh thắng về tốc độ thuần</h3><p>LCP 308 ms, 0 KB JS. Nội dung không đổi thì không cần framework.</p></div><div class="card"><h3>Next.js SSG gần bằng HTML tĩnh</h3><p>LCP 335 ms, nhưng mang 136 KB JS để trang có thể tương tác.</p></div><div class="card"><h3>SPA chậm hơn và HTML rỗng</h3><p>LCP 585 ms. Nhẹ hơn Next.js (68 KB JS) nhưng không có nội dung trong HTML.</p></div><div class="card"><h3>SSR không tự động nhanh hơn CSR</h3><p>LCP 669 ms, chậm hơn SPA khi backend chậm. Lợi thế là nội dung có sẵn trong HTML.</p></div></div></section>
+<section class="slide" data-notes="Slide kết luận. Quy tắc ngắn: tĩnh thì HTML, app thì SPA, cần SEO và tương tác thì Next.js."><h2>Khi nào dùng cái nào?</h2><table><thead><tr><th>Tình huống</th><th>Nên chọn</th></tr></thead><tbody><tr><td class="first">Trang giới thiệu, tài liệu, nội dung ít đổi</td><td>HTML tĩnh</td></tr><tr><td class="first">Dashboard, công cụ nội bộ, không cần SEO</td><td>React SPA (Vite)</td></tr><tr><td class="first">Web công khai cần SEO và nhiều tương tác</td><td>Next.js (SSG hoặc ISR)</td></tr><tr><td class="first">Dữ liệu theo người dùng, luôn mới, vẫn cần SEO</td><td>Next.js SSR (kèm cache, streaming)</td></tr></tbody></table><p class="note">Cân nhắc kỹ khi: backend nặng (nên tách riêng), hoặc cần chạy tốt ngoài Vercel.</p></section>
+<section class="slide" data-notes="Mở phần hỏi đáp. Nếu bị hỏi SSR có nhanh hơn CSR không: không nhất thiết, tùy backend."><div class="center"><h1 class="big grad">Hỏi đáp</h1><p class="sub">Cảm ơn đã lắng nghe</p><ul class="links"><li>nextjs.org/docs</li><li>nextjs.org/learn</li><li>Báo cáo đo đạc đầy đủ: bench/REPORT.md</li></ul></div></section>
+<div id="notes"></div><div id="help">← → chuyển slide · F toàn màn hình · N ghi chú · P in PDF</div><div id="num"></div><div id="bar"></div>
+</div>
+<script>
+const S=[...document.querySelectorAll(".slide")],stage=document.getElementById("stage");
+let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform="translate(-50%,-50%) scale("+k+")"}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle("on",k===i));
+ document.getElementById("num").textContent=(i+1)+" / "+S.length;document.getElementById("bar").style.width=((i+1)/S.length*100)+"%";
+ document.getElementById("notes").textContent=S[i].dataset.notes;history.replaceState(null,"","#"+(i+1))}
+addEventListener("resize",fit);fit();show(i);
+addEventListener("keydown",e=>{
+ if(["ArrowRight","PageDown"," ","Enter"].includes(e.key))show(i+1);
+ else if(["ArrowLeft","PageUp","Backspace"].includes(e.key))show(i-1);
+ else if(e.key==="Home")show(0);else if(e.key==="End")show(S.length-1);
+ else if(e.key==="f"||e.key==="F")document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+ else if(e.key==="n"||e.key==="N"){const n=document.getElementById("notes");n.style.display=n.style.display==="block"?"none":"block"}
+ else if(e.key==="p"||e.key==="P")print()});
+stage.addEventListener("click",e=>show(e.clientX<innerWidth/3?i-1:i+1));
+</script></body></html>

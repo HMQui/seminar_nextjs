@@ -1,0 +1,1 @@
+{ "name": "slides", "private": true, "type": "module", "scripts": { "build": "node build-html.mjs && node build-pptx.mjs" }, "dependencies": { "pptxgenjs": "^4.0.1" } }
