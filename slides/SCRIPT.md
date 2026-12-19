@@ -1,6 +1,6 @@
 # Lời thuyết trình
 
-Tổng 25 slide, khoảng 40 phút gồm demo và hỏi đáp.
+Tổng 25 slide, khoảng 33 phút gồm demo và hỏi đáp.
 
 ## Slide 1. Next.js
 
@@ -16,19 +16,7 @@ Chào thầy và các bạn. Hôm nay nhóm em xin trình bày về đề tài N
 
 _Phút 0.5 đến 1_
 
-Bài của nhóm em gồm sáu phần, theo đúng thứ tự trên bảng.
-
-Phần 1 là vấn đề: React thuần còn thiếu gì.
-
-Phần 2 là render: trang HTML được tạo ở đâu và lúc nào.
-
-Phần 3 là App Router: cách tổ chức trang và layout.
-
-Phần 4 là component và dữ liệu: code nào chạy ở server, code nào chạy ở trình duyệt.
-
-Phần 5 là các công cụ Next.js làm sẵn.
-
-Phần 6 là demo và kết luận: khi nào nên dùng Next.js.
+Bài của nhóm em gồm sáu phần: vấn đề của React thuần, các cách render, App Router, component và dữ liệu, công cụ có sẵn, cuối cùng là demo và kết luận.
 
 **Bản ngắn:**
 
@@ -42,17 +30,11 @@ Phần 6 là demo và kết luận: khi nào nên dùng Next.js.
 
 _Phút 1 đến 2_
 
-Trước khi nói Next.js làm được gì, em xin nói về vấn đề nó giải quyết. Một ứng dụng React thuần thường render theo kiểu CSR, viết tắt của Client-Side Rendering, nghĩa là giao diện được vẽ ở phía trình duyệt. Máy chủ chỉ gửi một file HTML gần như rỗng, trong đó có một thẻ div với id là root.
+Trước hết là vấn đề Next.js giải quyết. React thuần thường render theo kiểu CSR, viết tắt của Client-Side Rendering, nghĩa là vẽ giao diện ở trình duyệt. Máy chủ chỉ gửi một file HTML gần như rỗng.
 
-Sau khi nhận file đó, trình duyệt làm lần lượt ba bước.
+Sau đó trình duyệt làm ba bước: tải file JavaScript, chạy React để vẽ khung, rồi gọi API trong useEffect để lấy dữ liệu.
 
-Bước một, tải file JavaScript chứa toàn bộ ứng dụng. Lúc này màn hình vẫn trắng.
-
-Bước hai, chạy React. React tạo ra khung giao diện và gắn vào thẻ div root. Lúc này đã thấy khung trang nhưng chưa có dữ liệu.
-
-Bước ba, khung đã hiện xong thì useEffect mới chạy. useEffect là nơi React cho ta chạy code sau khi vẽ, và ở đó ta gọi API lấy dữ liệu. Có dữ liệu rồi React vẽ lại lần nữa, người dùng mới thấy nội dung.
-
-Bước sau phải chờ bước trước, nên mạng càng chậm, máy càng yếu thì người dùng chờ càng lâu.
+Bước sau phải chờ bước trước, nên mạng chậm, máy yếu thì người dùng chờ lâu.
 
 Ví dụ: mở trang sản phẩm bằng mạng yếu, ta thấy trắng màn hình, rồi vòng xoay, rồi mới thấy giá.
 
@@ -70,15 +52,15 @@ _Phút 2 đến 3_
 
 Cách làm trên kéo theo bốn hệ quả.
 
-Một là lần mở đầu tiên chậm, vì phải đi qua đủ ba bước vừa nói.
+Một là lần mở đầu tiên chậm.
 
-Hai là khó được tìm thấy trên Google, gọi là SEO, và xem trước liên kết bị trống. Vì HTML ban đầu chưa có nội dung, mà nhiều công cụ chỉ đọc HTML. Ví dụ gửi link đôi giày vào nhóm chat thì không hiện ảnh giày.
+Hai là bất lợi cho SEO và xem trước liên kết, vì HTML ban đầu chưa có nội dung.
 
-Ba là phải tự ghép công cụ. React chỉ lo phần giao diện. Muốn chia trang thì phải cài thêm thư viện router, muốn đóng gói code thì chọn thêm bundler, muốn ảnh nhẹ thì tự xử lý. Mỗi dự án chọn một kiểu.
+Ba là phải tự ghép công cụ như router, bundler, tối ưu ảnh, vì React chỉ lo giao diện.
 
-Bốn là phải dựng backend riêng khi có việc cần giữ bí mật. Code React chạy trên máy người dùng, nên khóa API thanh toán hay mật khẩu database đặt trong đó thì ai cũng xem được. Vì vậy phải viết thêm một server, ví dụ bằng Express.
+Bốn là muốn giấu khóa API hay mật khẩu database thì phải dựng backend riêng.
 
-Next.js giải quyết được vì nó có sẵn phần chạy trên server. HTML được tạo sẵn nên trang hiện nhanh và có nội dung cho công cụ tìm kiếm. Router, đóng gói code và tối ưu ảnh đã có sẵn. Code chạy trên server không bị gửi xuống trình duyệt, nên giữ được khóa bí mật mà không cần dựng server riêng.
+Next.js giải quyết được vì nó có sẵn phần chạy trên server: HTML được tạo sẵn, công cụ đã có, và code trên server không bị gửi xuống trình duyệt.
 
 **Bản ngắn:**
 
@@ -98,13 +80,11 @@ Next.js giải quyết được vì nó có sẵn phần chạy trên server. HT
 
 _Phút 3 đến 4_
 
-React là thư viện dựng giao diện. Next.js là framework dùng React: ta vẫn viết component và hook như cũ, còn Next.js lo phần xung quanh.
+React là thư viện dựng giao diện, còn Next.js là framework dùng React. Ta vẫn viết component và hook như cũ, còn đường dẫn, cách render, lấy dữ liệu và tối ưu thì Next.js lo sẵn.
 
-Nó trả lời sẵn các câu hỏi: đường dẫn khai báo thế nào, HTML tạo ở đâu, dữ liệu lấy ra sao, ảnh và font tối ưu thế nào.
+Điểm quan trọng là mỗi trang được chọn một cách render riêng. Ví dụ trang giới thiệu dùng SSG, trang đơn hàng dùng SSR.
 
-Điểm quan trọng là cách render được chọn cho từng trang, không phải cho cả dự án. Code chạy trên server và code chạy ở trình duyệt nằm chung trong một dự án. Phần demo của nhóm em dùng Next.js 16 với App Router.
-
-Ví dụ web bán hàng: trang giới thiệu dùng SSG, còn trang đơn hàng dùng SSR.
+Demo của nhóm em dùng Next.js 16 với App Router.
 
 **Bản ngắn:**
 
@@ -118,19 +98,11 @@ Ví dụ web bán hàng: trang giới thiệu dùng SSG, còn trang đơn hàng 
 
 _Phút 4 đến 5_
 
-Đây là câu hỏi quan trọng nhất của bài: HTML được tạo ở đâu và vào lúc nào. Trả lời được câu này là hiểu được các chế độ render.
+Câu hỏi quan trọng nhất của bài: HTML được tạo khi nào.
 
-SSG, Static Site Generation, tạo HTML một lần lúc build, tức lúc đóng gói dự án trước khi đưa lên server.
+SSG tạo một lần lúc build, tức lúc đóng gói dự án. SSR tạo lại mỗi khi có người mở trang. ISR tạo sẵn rồi thỉnh thoảng tạo lại. CSR để trình duyệt tự vẽ. Streaming gửi trang thành nhiều đợt.
 
-SSR, Server-Side Rendering, tạo lại HTML mỗi khi có người mở trang.
-
-ISR, Incremental Static Regeneration, tạo sẵn rồi sau một khoảng thời gian thì tạo lại.
-
-CSR, Client-Side Rendering, để trình duyệt tự vẽ.
-
-Còn Streaming là gửi trang thành nhiều đợt.
-
-Không có chế độ nào tốt nhất, mỗi cái được cái này thì mất cái kia. Sau đây em đi vào từng chế độ, kèm code và trang demo.
+Không chế độ nào tốt nhất, em sẽ đi qua từng cái.
 
 **Bản ngắn:**
 
@@ -144,13 +116,11 @@ Không có chế độ nào tốt nhất, mỗi cái được cái này thì m�
 
 _Phút 5 đến 6_
 
-SSG là Static Site Generation. Lúc chạy lệnh build, Next.js render trang ra file HTML và lưu lại. Khi có người truy cập, server chỉ việc gửi file đó đi, nên rất nhanh. File này cũng có thể đặt trên CDN, là mạng các máy chủ ở nhiều nơi, người dùng tải từ máy gần mình nhất.
+SSG là Static Site Generation. Lúc build, Next.js tạo sẵn file HTML, có người truy cập thì chỉ việc gửi file đó đi nên rất nhanh.
 
-Nhìn code bên phải: không có cấu hình nào cả. Trang không dùng dữ liệu theo từng người truy cập thì mặc định là trang tĩnh.
+Trong code không cần cấu hình gì, đây là chế độ mặc định khi trang không dùng dữ liệu theo từng người.
 
-Đổi lại, muốn đổi nội dung thì phải build lại. Trên demo, giờ hiển thị là giờ lúc build. Lưu ý điều này chỉ đúng với bản build, còn chạy npm run dev thì trang được render lại mỗi lần.
-
-Ví dụ trang đổi trả: sửa 7 ngày thành 15 ngày thì phải build lại, khách mới thấy.
+Đổi lại, muốn đổi nội dung thì phải build lại. Ví dụ sửa chính sách đổi trả từ 7 ngày thành 15 ngày thì phải build lại khách mới thấy.
 
 **Bản ngắn:**
 
@@ -164,13 +134,11 @@ Ví dụ trang đổi trả: sửa 7 ngày thành 15 ngày thì phải build l�
 
 _Phút 6 đến 7_
 
-SSR là Server-Side Rendering: server tạo HTML mới cho từng request, tức từng lượt mở trang.
+SSR là Server-Side Rendering: server tạo HTML mới cho từng lượt mở trang.
 
-Trong code chỉ thêm một dòng, export const dynamic bằng force-dynamic. Ngoài ra, trang đọc cookie hoặc header của người dùng thì cũng tự chuyển sang kiểu này.
+Trong code chỉ thêm dòng force-dynamic. Trang đọc cookie hoặc header thì cũng tự chuyển sang kiểu này.
 
-Ưu điểm là dữ liệu luôn mới và có thể khác nhau theo từng người, mà HTML vẫn có đầy đủ nội dung. Cái giá là server phải làm việc ở mọi lượt truy cập, và nếu backend chậm thì người dùng phải chờ theo.
-
-Ví dụ: An và Bình cùng mở trang đơn hàng, mỗi người thấy đơn của riêng mình.
+Ưu điểm là dữ liệu luôn mới và riêng theo từng người, ví dụ trang đơn hàng. Cái giá là server phải làm việc ở mọi lượt, backend chậm thì người dùng chờ theo.
 
 **Bản ngắn:**
 
@@ -182,15 +150,13 @@ Ví dụ: An và Bình cùng mở trang đơn hàng, mỗi người thấy đơn
 
 ## Slide 9. 2.4 ISR: tĩnh nhưng tự làm mới
 
-_Phút 7 đến 8.5_
+_Phút 7 đến 8_
 
-ISR là viết tắt của Incremental Static Regeneration, hiểu là tạo lại dần các trang tĩnh. Trang được tạo sẵn như SSG, nhưng sau một khoảng thời gian thì server tự tạo lại, không cần build lại cả web. Trong code chỉ cần export const revalidate bằng 10, tức 10 giây.
+ISR là Incremental Static Regeneration: trang tĩnh được tạo lại sau một khoảng thời gian, không cần build lại cả web. Ta khai báo revalidate bằng 10, tức 10 giây.
 
-Chỗ hay bị hiểu nhầm: sau 10 giây trang không tự đổi. Lượt truy cập đầu tiên sau mốc đó vẫn nhận bản cũ, đồng thời báo cho server tạo bản mới ở phía sau. Lượt sau nữa mới thấy bản mới. Nhờ vậy không ai phải ngồi chờ.
+Chỗ hay bị hiểu nhầm: hết 10 giây trang chưa đổi ngay. Lượt đầu tiên sau mốc đó vẫn nhận bản cũ, server tạo bản mới ở phía sau, lượt sau mới thấy bản mới.
 
-Ví dụ đặt 60 giây: shop đổi giá từ 100 nghìn xuống 90 nghìn. Hết 60 giây, người vào đầu tiên vẫn thấy 100 nghìn, người vào sau thấy 90 nghìn.
-
-Dữ liệu không được phép cũ, như số dư ngân hàng, thì dùng SSR.
+Ví dụ shop đổi giá, người vào đầu tiên còn thấy giá cũ, người vào sau thấy giá mới.
 
 **Bản ngắn:**
 
@@ -200,15 +166,13 @@ Dữ liệu không được phép cũ, như số dư ngân hàng, thì dùng SSR
 
 ## Slide 10. 2.5 CSR: vẽ trong trình duyệt
 
-_Phút 8.5 đến 9.5_
+_Phút 8 đến 9_
 
-CSR không biến mất khi dùng Next.js. Muốn dùng, ta ghi dòng "use client" ở đầu file rồi lấy dữ liệu trong useEffect như React quen thuộc.
+CSR vẫn dùng được trong Next.js: ghi "use client" ở đầu file, rồi lấy dữ liệu trong useEffect. Dòng đó báo rằng code này phải được gửi xuống trình duyệt.
 
-Dòng "use client" báo cho Next.js rằng code trong file này phải được gửi xuống trình duyệt. Có nó thì mới dùng được useState, useEffect và sự kiện bấm nút. Không có nó thì component chỉ chạy trên server.
+Server vẫn tạo sẵn HTML ở trạng thái Loading, giờ thật chỉ hiện sau khi JavaScript chạy. Demo cố tình chờ 1,5 giây để kịp thấy.
 
-Một điểm cần nói rõ: trang này vẫn được server tạo sẵn HTML ở trạng thái ban đầu, tức là chữ Loading. Giờ thật chỉ xuất hiện sau khi JavaScript chạy ở trình duyệt. Demo cố tình chờ 1,5 giây để thầy và các bạn kịp thấy.
-
-Cách này hợp với trang phải đăng nhập, bấm qua lại nhiều và không cần SEO, ví dụ trang quản trị của chủ shop.
+Cách này hợp với trang phải đăng nhập, tương tác nhiều và không cần SEO, ví dụ trang quản trị.
 
 **Bản ngắn:**
 
@@ -220,15 +184,13 @@ Cách này hợp với trang phải đăng nhập, bấm qua lại nhiều và k
 
 ## Slide 11. 2.6 Streaming: gửi từng phần
 
-_Phút 9.5 đến 11_
+_Phút 9 đến 10_
 
-Bình thường server phải lấy xong toàn bộ dữ liệu rồi mới trả HTML, nên một truy vấn chậm kéo cả trang chậm theo.
+Bình thường server phải lấy xong toàn bộ dữ liệu mới trả HTML, nên một phần chậm kéo cả trang chậm theo.
 
-Với streaming, ta bọc phần chậm trong Suspense và cho nó một fallback, tức nội dung tạm hiện trong lúc chờ. Server gửi ngay khung trang cùng nội dung tạm, khi phần chậm xong thì gửi tiếp trong cùng lượt tải đó và thay vào đúng chỗ.
+Với streaming, ta bọc phần chậm trong Suspense và cho nó nội dung chờ gọi là fallback. Server gửi phần xong trước, phần chậm xong thì gửi tiếp và thay vào đúng chỗ. File loading.tsx là cách làm việc này cho cả trang.
 
-File loading.tsx chính là một Suspense được tạo sẵn cho cả trang.
-
-Ví dụ: giá sản phẩm hiện ngay, còn phần đánh giá tải chậm thì hiện sau.
+Ví dụ giá sản phẩm hiện ngay, phần đánh giá hiện sau.
 
 **Bản ngắn:**
 
@@ -242,17 +204,13 @@ Ví dụ: giá sản phẩm hiện ngay, còn phần đánh giá tải chậm th
 
 ## Slide 12. 3.1 App Router: thư mục là đường dẫn
 
-_Phút 11 đến 12_
+_Phút 10 đến 11_
 
-App Router là cách Next.js tạo đường dẫn dựa trên thư mục. Ta không phải khai báo danh sách route như khi dùng react-router, chỉ cần tạo thư mục và file trong thư mục app.
+App Router tạo đường dẫn theo thư mục trong app, không cần react-router.
 
-Quy tắc thứ nhất: tên thư mục là một đoạn trên địa chỉ. Thư mục app/lien-he ứng với địa chỉ /lien-he.
+Tên thư mục là một đoạn trên địa chỉ. Thư mục có page.tsx thì ra giao diện, có route.ts thì là API.
 
-Quy tắc thứ hai: thư mục chỉ mở được trên trình duyệt khi bên trong có file page.tsx hoặc route.ts. page.tsx trả về giao diện, route.ts trả về dữ liệu để làm API.
-
-Quy tắc thứ ba: thư mục có ngoặc vuông là phần thay đổi được. Một file app/san-pham/[id]/page.tsx phục vụ cả /san-pham/1, /san-pham/2, /san-pham/3. Khi mở /san-pham/2 thì biến id có giá trị là 2.
-
-Quy tắc thứ tư: thư mục có ngoặc tròn chỉ để gom file, không xuất hiện trên địa chỉ. Ví dụ app/(demo)/actions ứng với /actions.
+Ngoặc vuông là phần thay đổi được, ví dụ san-pham/[id] phục vụ mọi sản phẩm. Ngoặc tròn chỉ để gom file, không hiện trên địa chỉ.
 
 **Bản ngắn:**
 
@@ -264,21 +222,13 @@ Quy tắc thứ tư: thư mục có ngoặc tròn chỉ để gom file, không x
 
 ## Slide 13. 3.2 Các file đặc biệt trong một route
 
-_Phút 12 đến 13_
+_Phút 11 đến 12_
 
-Trong mỗi thư mục, tên file quyết định file đó dùng để làm gì. Ta chỉ cần đặt đúng tên, Next.js tự gọi đúng lúc.
+Trong mỗi thư mục, tên file quyết định vai trò. page là nội dung trang, layout là khung dùng chung, loading hiện khi đang tải, error hiện khi có lỗi, not-found là trang 404.
 
-page.tsx là nội dung chính của trang.
+Lưu ý error.tsx phải có "use client" vì có nút thử lại.
 
-layout.tsx là khung dùng chung, ví dụ thanh menu, được giữ nguyên khi chuyển trang.
-
-loading.tsx hiện ra trong lúc trang đang chờ dữ liệu.
-
-error.tsx hiện ra khi trang bị lỗi. Chỉ phần nội dung bị thay, thanh menu vẫn bấm được. File này phải có "use client" vì có nút thử lại.
-
-not-found.tsx hiện ra khi không tìm thấy, tức trang 404.
-
-Ví dụ trang đơn hàng: đang tải thì hiện loading, mất database thì hiện error, sai mã đơn thì hiện not-found. Ta không phải tự viết if.
+Ta chỉ cần đặt đúng tên, Next.js tự gọi đúng lúc.
 
 **Bản ngắn:**
 
@@ -290,15 +240,13 @@ Ví dụ trang đơn hàng: đang tải thì hiện loading, mất database thì
 
 ## Slide 14. 3.3 Layout lồng nhau
 
-_Phút 13 đến 14_
+_Phút 12 đến 13_
 
-Layout là phần khung bao quanh nội dung, thường là thanh menu, thanh bên, chân trang. File layout.tsx đặt ở thư mục nào thì bao mọi trang bên trong thư mục đó.
+Layout là khung bao quanh trang, thường chứa menu, đặt ở thư mục nào thì bao các trang trong thư mục đó.
 
-Lồng nhau nghĩa là khung này nằm trong khung kia. Ở ví dụ bên phải, layout ngoài cùng nằm trong thư mục app, bắt buộc phải có, chứa thẻ html, body và thanh điều hướng. Layout thứ hai nằm trong thư mục demo, chỉ thêm khung giới hạn bề ngang cho các trang demo. Một trang demo vì vậy được bao bởi cả hai.
+Layout lồng được vào nhau: khung ngoài trong app chứa html, body và thanh điều hướng, khung trong thư mục demo giới hạn bề ngang.
 
-Lợi ích: khi chuyển từ trang demo này sang trang demo khác, hai layout không bị vẽ lại, chỉ phần nội dung thay đổi. Những gì đang có trong layout được giữ nguyên.
-
-Ví dụ: đang gõ dở ở ô tìm kiếm trên menu, chuyển trang xong chữ vẫn còn.
+Chuyển trang thì chỉ nội dung thay đổi, khung giữ nguyên. Ví dụ chữ đang gõ ở ô tìm kiếm trên menu vẫn còn.
 
 **Bản ngắn:**
 
@@ -312,17 +260,15 @@ Ví dụ: đang gõ dở ở ô tìm kiếm trên menu, chuyển trang xong ch�
 
 ## Slide 15. 4.1 Server Component và Client Component
 
-_Phút 14 đến 15.5_
+_Phút 13 đến 14_
 
-Đây là khái niệm mới và dễ nhầm nhất. Next.js chia component thành hai loại theo nơi chạy.
+Đây là khái niệm dễ nhầm nhất. Next.js chia component thành hai loại theo nơi chạy.
 
-Server Component là mặc định, không cần khai báo gì. Nó chạy trên server và chỉ gửi kết quả hiển thị xuống, không gửi code. Vì vậy nó lấy dữ liệu trực tiếp được và dùng khóa bí mật an toàn. Đổi lại nó không nhớ được trạng thái và không bắt được sự kiện bấm nút.
+Server Component là mặc định, chạy trên server, không gửi code xuống. Nó lấy dữ liệu trực tiếp và giữ được khóa bí mật, nhưng không có state và không bắt được sự kiện.
 
-Client Component là file có dòng "use client" ở đầu. Code của nó được gửi xuống trình duyệt, nên dùng được useState, useEffect, onClick.
+Client Component có "use client" ở đầu file, dùng được useState, useEffect, onClick. Nó vẫn được server tạo HTML trước, rồi mới chạy ở trình duyệt.
 
-Một hiểu nhầm phổ biến: Client Component không phải chỉ chạy ở trình duyệt. Server vẫn tạo HTML cho nó trước, sau đó trình duyệt tải JavaScript về để nó bấm được.
-
-Cách chọn: phần này có cần bấm hay nhập không? Ví dụ tên và giá sản phẩm dùng Server Component, nút thêm vào giỏ dùng Client Component.
+Ví dụ tên và giá sản phẩm là Server Component, nút thêm vào giỏ là Client Component.
 
 **Bản ngắn:**
 
@@ -336,15 +282,13 @@ Cách chọn: phần này có cần bấm hay nhập không? Ví dụ tên và g
 
 ## Slide 16. 4.2 Ghép hai loại: đặt "use client" ở lá
 
-_Phút 15.5 đến 17_
+_Phút 14 đến 15_
 
-Trong thực tế một trang thường dùng cả hai loại. "Đặt use client ở lá" nghĩa là: hình dung trang như một cái cây, trang là gốc, các nút nhỏ là lá. Ta chỉ ghi "use client" ở đúng thành phần nhỏ cần tương tác, không ghi ở đầu cả trang.
+Một trang thường dùng cả hai. "Đặt use client ở lá" nghĩa là chỉ ghi ở thành phần nhỏ cần tương tác, không ghi ở đầu cả trang.
 
-Ở code bên phải, trang vẫn là Server Component. Nó lấy bài viết rồi truyền số lượt thích xuống nút LikeButton. Chỉ LikeButton là Client Component.
+Ở code bên phải, trang vẫn là Server Component, chỉ LikeButton là Client Component. Dữ liệu truyền xuống phải gửi qua mạng được, như số hay chữ, không phải hàm thường.
 
-Dữ liệu truyền từ server xuống client phải gửi qua mạng được, như số, chữ, danh sách. Không truyền được một hàm thông thường.
-
-Lý do: thư viện nào file client import thì trình duyệt cũng phải tải. Ghi ở riêng nút bấm thì chỉ tải code của nút.
+Làm vậy trình duyệt chỉ tải code của nút bấm.
 
 **Bản ngắn:**
 
@@ -356,15 +300,13 @@ Lý do: thư viện nào file client import thì trình duyệt cũng phải t�
 
 ## Slide 17. 4.3 Lấy dữ liệu trong Server Component
 
-_Phút 17 đến 18_
+_Phút 15 đến 16_
 
-Trong React thuần, muốn hiện một danh sách ta phải làm nhiều việc: tạo state chứa dữ liệu, state đang tải, state lỗi, viết useEffect gọi fetch, rồi còn phải viết API ở backend để fetch gọi tới.
+Trong React thuần, hiện một danh sách phải tạo state, viết useEffect, gọi fetch và viết thêm API ở backend.
 
-Với Server Component, vì nó chạy trên server nên ta khai báo component là hàm async rồi dùng await lấy dữ liệu ngay trong đó, có dữ liệu thì trả về giao diện luôn. Ta đọc thẳng database được, không cần viết API trung gian.
+Với Server Component, ta khai báo component là async rồi await dữ liệu ngay trong đó, đọc thẳng database được. Đang tải đã có loading.tsx, lỗi đã có error.tsx.
 
-Trạng thái đang tải đã có loading.tsx lo, lỗi đã có error.tsx lo.
-
-Nhìn code bên phải: một dòng await getPosts, sau đó dùng map để hiện danh sách. Demo dùng dữ liệu giả với độ trễ 1 giây, để thầy và các bạn thấy màn hình chờ và không phụ thuộc mạng.
+Demo dùng dữ liệu giả, trễ 1 giây để thấy màn hình chờ.
 
 **Bản ngắn:**
 
@@ -376,17 +318,15 @@ Nhìn code bên phải: một dòng await getPosts, sau đó dùng map để hi�
 
 ## Slide 18. 4.4 Cache và làm mới dữ liệu
 
-_Phút 18 đến 19.5_
+_Phút 16 đến 17_
 
-Cache là lưu lại kết quả đã lấy để lần sau dùng luôn, không phải lấy lại. Được cái là nhanh, đổi lại dữ liệu có thể bị cũ.
+Cache là lưu kết quả lại để lần sau dùng luôn: nhanh hơn nhưng dữ liệu có thể cũ.
 
-Từ Next.js 15, lệnh fetch mặc định không lưu lại. Muốn lưu thì phải ghi rõ: force-cache là lưu lại, revalidate 60 là lưu nhưng sau 60 giây thì lấy lại.
+Từ Next.js 15, fetch mặc định không lưu. force-cache là lưu lại, revalidate 60 là sau 60 giây thì lấy lại.
 
-Cách làm mới thứ hai là làm mới ngay khi dữ liệu vừa thay đổi. revalidatePath làm mới dữ liệu của một đường dẫn. revalidateTag làm mới mọi dữ liệu được gắn cùng một nhãn.
+Muốn làm mới ngay khi dữ liệu thay đổi thì dùng revalidatePath, revalidateTag hoặc updateTag, ví dụ admin sửa giá và khách thấy ngay.
 
-Ví dụ: admin vừa sửa giá và muốn khách thấy ngay, thì gọi updateTag trong hàm lưu giá.
-
-Next.js 16 còn có chế độ Cache Components, demo của nhóm em không bật. Cách cache thay đổi giữa các phiên bản, nên cần đọc tài liệu đúng phiên bản đang dùng.
+Hành vi cache đã đổi giữa các phiên bản, nên đọc đúng tài liệu bản đang dùng.
 
 **Bản ngắn:**
 
@@ -398,17 +338,13 @@ Next.js 16 còn có chế độ Cache Components, demo của nhóm em không b�
 
 ## Slide 19. 4.5 Server Actions: ghi dữ liệu
 
-_Phút 19.5 đến 21_
+_Phút 17 đến 18_
 
-Từ đầu đến giờ em mới nói về đọc dữ liệu. Để ghi dữ liệu, Next.js có Server Actions.
+Để ghi dữ liệu, Next.js có Server Actions. Hàm có "use server" chạy trên server, form gắn thẳng hàm đó vào action. Không cần viết API hay fetch, ghi xong gọi revalidatePath để danh sách cập nhật.
 
-Nhìn code: hàm có dòng "use server" sẽ chạy trên server, và form gắn thẳng hàm đó vào thuộc tính action. Không cần viết API, không cần fetch, không cần chặn sự kiện gửi form. Ghi xong thì gọi revalidatePath để danh sách cập nhật.
+Phía sau vẫn là request POST ai cũng gửi được, nên trong hàm phải kiểm tra đăng nhập, quyền và dữ liệu.
 
-Cần nhớ: phía sau vẫn là một request POST, ai cũng có thể tự gửi. Vì vậy trong hàm phải kiểm tra đăng nhập, quyền và dữ liệu gửi lên.
-
-Ví dụ: form chỉ cho chọn 1 đến 5 sao, nhưng người dùng vẫn gửi được số 1000, nên server phải kiểm tra lại.
-
-Demo lưu ghi chú trong bộ nhớ cho đơn giản, khởi động lại server là mất.
+Demo lưu ghi chú trong bộ nhớ, khởi động lại server là mất.
 
 **Bản ngắn:**
 
@@ -422,13 +358,13 @@ Demo lưu ghi chú trong bộ nhớ cho đơn giản, khởi động lại serve
 
 ## Slide 20. 5.1 next/image và next/font
 
-_Phút 21 đến 22_
+_Phút 18 đến 19_
 
-Next.js làm sẵn một số tối ưu mà trước đây phải tự làm. next/image đổi kích thước ảnh theo màn hình và xuất định dạng WebP, còn AVIF thì phải bật thêm. Ảnh chỉ tải khi sắp được nhìn thấy và được giữ chỗ trước để trang không bị giật.
+next/image đổi kích thước ảnh theo màn hình, xuất WebP, chỉ tải khi sắp nhìn thấy và giữ chỗ để trang không giật.
 
-next/font tải font về lúc build rồi tự phục vụ, khi chạy không phải gọi sang Google.
+next/font tải font lúc build rồi tự phục vụ, không gọi sang Google khi chạy.
 
-Ví dụ: điện thoại chỉ cần ảnh nhỏ thì next/image gửi ảnh nhỏ, không gửi ảnh gốc. Lát nữa demo em sẽ so sánh.
+Ví dụ điện thoại màn hình nhỏ thì chỉ tải ảnh nhỏ, không tải ảnh gốc.
 
 **Bản ngắn:**
 
@@ -440,15 +376,9 @@ Ví dụ: điện thoại chỉ cần ảnh nhỏ thì next/image gửi ảnh nh
 
 ## Slide 21. 5.2 next/link, Metadata và Turbopack
 
-_Phút 22 đến 23_
+_Phút 19 đến 20_
 
-Ba công cụ nữa. next/link chuyển trang mà không tải lại toàn bộ, ở bản chính thức còn tải trước trang đích khi đường link xuất hiện trên màn hình.
-
-Metadata API đặt tiêu đề và mô tả cho từng trang. Tiêu đề phụ thuộc dữ liệu, như tên sản phẩm, thì dùng hàm generateMetadata.
-
-Turbopack là công cụ đóng gói code mặc định của Next.js 16.
-
-Ví dụ: bấm vào một sản phẩm, menu giữ nguyên, tên tab đổi theo tên sản phẩm.
+Ba công cụ nữa. next/link chuyển trang không tải lại toàn bộ và tải trước trang đích. Metadata API đặt tiêu đề, mô tả cho từng trang. Turbopack là công cụ đóng gói code mặc định của Next.js 16.
 
 **Bản ngắn:**
 
@@ -464,13 +394,13 @@ Ví dụ: bấm vào một sản phẩm, menu giữ nguyên, tên tab đổi the
 
 ## Slide 22. 6.1 Demo trực tiếp: render
 
-_Phút 23 đến 27_
+_Phút 20 đến 24_
 
-CHUẨN BỊ TRƯỚC BUỔI: trong thư mục dự án chạy npm run build rồi npm start. Mở sẵn http://localhost:3000/demos, mở DevTools một lần và chọn Disable cache ở tab Network. Không dùng npm run dev.
+CHUẨN BỊ TRƯỚC BUỔI: mở sẵn https://seminar-nextjs-xi.vercel.app/demos, mở lướt các trang demo vài phút trước khi lên, mở DevTools một lần và chọn Disable cache ở tab Network. Dự phòng khi mất mạng: trong thư mục dự án chạy npm run build rồi npm start, dùng http://localhost:3000/demos.
 
 Bước 1, ISR (30 giây). Làm: mở /rendering/isr, đọc to giờ. F5 một lần. Nói: "Giờ đứng yên vì đây là file tĩnh. Em để đó 10 giây và xem trang khác trước."
 
-Bước 2, SSG (30 giây). Làm: mở /rendering/ssg, F5 ba lần. Nói: "Đây là giờ lúc em chạy build, F5 bao nhiêu lần cũng vậy."
+Bước 2, SSG (30 giây). Làm: mở /rendering/ssg, F5 ba lần. Nói: "Đây là giờ lúc build, F5 bao nhiêu lần cũng vậy."
 
 Bước 3, SSR (30 giây). Làm: mở /rendering/ssr, F5 ba lần. Nói: "Cùng đoạn code hiện giờ, thêm force-dynamic thì giờ đổi mỗi lần vì server tạo lại trang."
 
@@ -500,47 +430,39 @@ Nếu ISR đã hiện giờ mới ngay từ đầu thì server đã tạo lại 
 
 ## Slide 23. 6.2 Demo trực tiếp: component và dữ liệu
 
-_Phút 27 đến 33_
+_Phút 24 đến 27_
 
-Bước 1, Server và Client (1 phút 30). Làm: mở /components, bấm nút vài lần. Mở DevTools, tab Network, F5, bấm Ctrl+F và tìm "process.platform". Nói: "Dòng Node và hệ điều hành được tính trên server. Không file nào tải về chứa đoạn code đó, chỉ có kết quả." Sau đó tìm "đã bấm" để chỉ ra file JavaScript của nút đếm.
+Chỉ cần bấm trên trang, không mở DevTools.
 
-Bước 2, Posts (1 phút). Làm: bấm nút Demo trực tiếp trên menu rồi chọn Dynamic route, chỉ vào khung chờ. Bấm "Bài viết số 3". Nói: "Địa chỉ là /posts/3, một file [id] phục vụ mọi bài, và tên tab đổi theo tên bài." Gõ /posts/999 để cho thấy trang không tìm thấy.
+Bước 1, Server và Client. Làm: mở /components, bấm nút đếm vài lần, rồi chỉ vào dòng Node và hệ điều hành. Nói: "Nút này chạy ở trình duyệt. Còn dòng này được tính trên server, máy em chỉ nhận kết quả."
 
-Bước 3, Server Actions (1 phút). Làm: mở /actions, để tab Network, nhập "Xin chào seminar", bấm Thêm. Nói: "Có một request POST, danh sách cập nhật, trong dự án không có dòng fetch nào."
+Bước 2, Posts. Làm: mở /posts, chỉ vào khung chờ, bấm "Bài viết số 3". Nói: "Địa chỉ là /posts/3, một file [id] phục vụ mọi bài viết."
 
-Bước 4, Ảnh (1 phút). Làm: mở /optimize, tab Network lọc Img, F5. Chỉ vào cột Size của big.jpg và của request _next/image. Nói: "Cùng một ảnh, bản gốc hơn 1 MB, bản qua next/image chỉ vài chục KB."
+Bước 3, Server Actions. Làm: mở /actions, nhập "Xin chào seminar", bấm Thêm. Nói: "Ghi chú được gửi lên server và danh sách cập nhật, em không phải viết API."
 
-Bước 5, API (30 giây). Làm: mở /api/hello. Nói: "Đây là file route.ts, trả dữ liệu JSON thay vì giao diện."
+Bước 4, Lỗi. Làm: mở /error-demo, bấm Gây lỗi, chỉ vào menu, bấm Thử lại. Nói: "Chỉ phần bị lỗi được thay, menu vẫn dùng được."
 
-Bước 6, Lỗi (1 phút). Làm: mở /error-demo, bấm Gây lỗi, chỉ vào menu vẫn còn, bấm Thử lại. Bấm "Mở một URL không tồn tại". Nói: "error.tsx chỉ thay phần bị lỗi, còn địa chỉ sai thì vào not-found.tsx."
-
-Nếu thiếu giờ, bỏ bước 5 trước, rồi đến bước 4.
+Nếu ghi chú không hiện hoặc biến mất, nói: "Demo chỉ lưu trong bộ nhớ server nên dữ liệu không được giữ lâu." rồi đi tiếp.
 
 **Bản ngắn:**
 
 > Tiếp theo là demo component và dữ liệu.
 >
-> Components: nút bấm chạy ở trình duyệt, còn code trên server không bị gửi xuống.
+> Components: nút đếm chạy ở trình duyệt, dòng Node đến từ server.
 >
 > Posts: hiện khung chờ, bấm vào một bài thì đường dẫn đổi theo id.
 >
 > Actions: thêm ghi chú mà không cần viết API.
 >
-> Optimize: cùng một ảnh, bản qua next/image nhẹ hơn nhiều.
->
-> API hello: trả về JSON.
->
 > Error demo: lỗi chỉ ảnh hưởng phần nội dung, menu vẫn dùng được.
 
 ## Slide 24. 6.3 Khi nào dùng cái nào?
 
-_Phút 33 đến 35_
+_Phút 27 đến 28_
 
-Tóm lại nên chọn gì. Nội dung ít đổi thì HTML tĩnh là đủ. Công cụ nội bộ, phải đăng nhập, không cần SEO thì React với Vite đơn giản hơn. Web công khai cần cả SEO lẫn tương tác thì dùng Next.js, ưu tiên SSG hoặc ISR. Cần dữ liệu riêng theo người dùng mà vẫn cần SEO thì dùng SSR, kèm cache và streaming.
+Tóm lại nên chọn gì. Nội dung ít đổi thì HTML tĩnh là đủ. Công cụ nội bộ không cần SEO thì React với Vite đơn giản hơn. Web công khai cần SEO và tương tác thì dùng Next.js với SSG hoặc ISR. Dữ liệu riêng theo người dùng mà cần SEO thì dùng SSR.
 
-Cần cân nhắc khi backend xử lý nặng, nên tách riêng, hoặc khi nhóm chưa quen cách cache.
-
-Ví dụ: trang tuyển sinh dùng SSG, phần mềm chấm công dùng React với Vite, sàn bán hàng dùng Next.js.
+Nên cân nhắc khi backend xử lý nặng hoặc nhóm chưa quen cách cache.
 
 **Bản ngắn:**
 
@@ -552,7 +474,7 @@ Ví dụ: trang tuyển sinh dùng SSG, phần mềm chấm công dùng React v�
 
 ## Slide 25. Hỏi đáp
 
-_Phút 35 đến 40_
+_Phút 28 đến 33_
 
 Phần trình bày của nhóm em đến đây là hết, em cảm ơn thầy và các bạn đã lắng nghe. Em xin mời thầy và các bạn đặt câu hỏi.
 
