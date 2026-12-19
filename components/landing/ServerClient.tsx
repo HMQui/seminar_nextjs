@@ -30,10 +30,10 @@ export default function ServerClient() {
           const isClient = client.has(p.name);
           const locked = mustBeClient.has(p.name);
           return (
-            <li key={p.name} className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-4">
+            <li key={p.name} className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0a0a0a] p-4">
               <div>
                 <p className="font-mono font-semibold">&lt;{p.name} /&gt;</p>
-                <p className="text-sm text-zinc-500">{p.needs}</p>
+                <p className="text-sm text-neutral-500">{p.needs}</p>
               </div>
               <button onClick={() => toggle(p.name)} disabled={locked}
                 className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold transition ${isClient ? "bg-amber-400 text-black" : "bg-emerald-400 text-black"} ${locked ? "cursor-not-allowed opacity-70" : "hover:scale-105"}`}>
@@ -43,13 +43,13 @@ export default function ServerClient() {
           );
         })}
       </ul>
-      <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.03] p-8 text-center">
-        <p className="text-sm text-zinc-500">JS gửi xuống trình duyệt (minh hoạ)</p>
-        <p className="my-2 text-6xl font-extrabold tabular-nums">{total}<span className="text-2xl text-zinc-500"> KB</span></p>
+      <div className="flex flex-col justify-center rounded-xl border border-white/10 bg-[#0a0a0a] p-8 text-center">
+        <p className="text-sm text-neutral-500">JS gửi xuống trình duyệt (minh hoạ)</p>
+        <p className="my-2 text-6xl font-semibold tabular-nums">{total}<span className="text-2xl text-neutral-500"> KB</span></p>
         <div className="mx-auto h-3 w-full max-w-xs overflow-hidden rounded-full bg-white/10">
           <div className="h-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-500" style={{ width: `${(total / max) * 100}%` }} />
         </div>
-        <p className="mt-5 text-sm text-zinc-400">Bấm từng component để đổi giữa Server và Client. Chỉ <b>LikeButton</b> thật sự cần là Client Component.</p>
+        <p className="mt-5 text-sm text-neutral-400">Bấm từng component để đổi giữa Server và Client. Chỉ <b>LikeButton</b> thật sự cần là Client Component.</p>
       </div>
     </div>
   );

@@ -9,14 +9,15 @@ const features = [
   ["🚀", "Turbopack", "Bundler mới, khởi động và cập nhật khi dev rất nhanh."],
 ];
 
+// Bordered cell grid, like the feature grid on nextjs.org.
 export default function Features() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid border-l border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
       {features.map(([icon, title, desc]) => (
-        <div key={title} className="group rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:-translate-y-1 hover:border-violet-400/50 hover:bg-white/[0.06]">
-          <div className="text-3xl">{icon}</div>
-          <h3 className="mt-3 font-mono font-semibold">{title}</h3>
-          <p className="mt-1 text-sm text-zinc-400">{desc}</p>
+        <div key={title} className="group border-b border-r border-white/10 p-6 transition hover:bg-[#0a0a0a]">
+          <div className="text-2xl grayscale transition group-hover:grayscale-0">{icon}</div>
+          <h3 className="mt-4 font-medium">{title} <span className="inline-block text-neutral-500 transition group-hover:translate-x-1 group-hover:text-white">→</span></h3>
+          <p className="mt-2 text-sm leading-6 text-neutral-400">{desc}</p>
         </div>
       ))}
     </div>

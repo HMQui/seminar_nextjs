@@ -24,22 +24,22 @@ export default function Rendering() {
       <div role="tablist" className="flex flex-wrap gap-2">
         {modes.map((x, idx) => (
           <button key={x.id} role="tab" aria-selected={idx === i} onClick={() => setI(idx)}
-            className={`rounded-full px-5 py-2 font-semibold transition ${idx === i ? "bg-gradient-to-r from-violet-500 to-cyan-500 text-white" : "bg-white/10 hover:bg-white/20"}`}>
+            className={`rounded-full px-5 py-2 font-semibold transition ${idx === i ? "bg-[#ededed] text-black" : "bg-white/10 hover:bg-white/20"}`}>
             {x.name}
           </button>
         ))}
       </div>
-      <div key={m.id} className="fade-up mt-6 grid gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:grid-cols-2">
+      <div key={m.id} className="fade-up mt-6 grid gap-6 rounded-xl border border-white/10 bg-[#0a0a0a] p-6 lg:grid-cols-2">
         <div>
           <h3 className="text-2xl font-bold">{m.full}</h3>
-          <p className="mt-3 text-zinc-400">{m.desc}</p>
+          <p className="mt-3 text-neutral-400">{m.desc}</p>
           <dl className="mt-5 space-y-2 text-sm">
-            <div className="flex gap-2"><dt className="w-28 text-zinc-500">HTML tạo khi</dt><dd className="font-semibold">{m.when}</dd></div>
-            <div className="flex gap-2"><dt className="w-28 text-zinc-500">Dùng cho</dt><dd className="font-semibold">{m.use}</dd></div>
+            <div className="flex gap-2"><dt className="w-28 text-neutral-500">HTML tạo khi</dt><dd className="font-semibold">{m.when}</dd></div>
+            <div className="flex gap-2"><dt className="w-28 text-neutral-500">Dùng cho</dt><dd className="font-semibold">{m.use}</dd></div>
           </dl>
-          <Link href={m.demo} className="mt-6 inline-block rounded-full bg-white px-5 py-2 text-sm font-semibold text-black hover:bg-violet-200">Thử ngay →</Link>
+          <Link href={m.demo} className="mt-6 inline-block rounded-md bg-white px-5 py-2 text-sm font-semibold text-black hover:bg-[#ccc]">Thử ngay →</Link>
         </div>
-        <pre className="overflow-x-auto rounded-xl bg-black/60 p-4 font-mono text-sm leading-6 text-zinc-300"><code>{m.code}</code></pre>
+        <pre className="overflow-x-auto rounded-xl bg-black/60 p-4 font-mono text-sm leading-6 text-neutral-300"><code>{m.code}</code></pre>
       </div>
     </div>
   );

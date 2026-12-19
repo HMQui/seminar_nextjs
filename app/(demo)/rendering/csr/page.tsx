@@ -13,7 +13,7 @@ export default function Page() {
 
   return (
     <>
-      <h1 className="text-3xl font-bold">CSR: Client-Side Rendering</h1>
+      <h1 className="text-3xl font-semibold">CSR: Client-Side Rendering</h1>
       <Note what="Trình duyệt tải JS rồi mới lấy dữ liệu và vẽ." observe="F5: thấy 'Loading…' trước, 1.5 giây sau mới có giờ. Chọn View Source: HTML không chứa giờ." />
       <p className="text-3xl font-mono">Giờ trình duyệt: {time ?? "Loading…"}</p>
     </>

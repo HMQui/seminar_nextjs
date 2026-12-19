@@ -14,7 +14,7 @@ export default async function Page({ params }: Props) {
   if (!post) notFound();
   return (
     <>
-      <h1 className="text-3xl font-bold">{post.title}</h1>
+      <h1 className="text-3xl font-semibold">{post.title}</h1>
       <p className="mt-4">{post.body}</p>
     </>
   );

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Tối ưu" };
 export default function Page() {
   return (
     <>
-      <h1 className="text-3xl font-bold">next/image và next/font</h1>
+      <h1 className="text-3xl font-semibold">next/image và next/font</h1>
       <Note what="next/image tự đổi kích thước và định dạng (WebP/AVIF), lazy-load. Font (next/font) được tải sẵn, không bị giật chữ." observe="DevTools → Network → Img: so dung lượng ảnh gốc (thẻ img) với ảnh qua next/image." />
       <div className="grid gap-4 md:grid-cols-2">
         <div>

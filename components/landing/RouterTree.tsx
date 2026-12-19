@@ -18,22 +18,22 @@ export default function RouterTree() {
   const [path, url, note] = files[i];
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <ul className="rounded-2xl border border-white/10 bg-black/40 p-3 font-mono text-sm">
+      <ul className="rounded-xl border border-white/10 bg-black/40 p-3 font-mono text-sm">
         {files.map(([p], idx) => (
           <li key={p}>
             <button onClick={() => setI(idx)}
-              className={`w-full rounded-lg px-3 py-2 text-left transition ${idx === i ? "bg-violet-500/25 text-white" : "text-zinc-400 hover:bg-white/5"}`}>
+              className={`w-full rounded-lg px-3 py-2 text-left transition ${idx === i ? "bg-white/10 text-white" : "text-neutral-400 hover:bg-white/5"}`}>
               📄 {p}
             </button>
           </li>
         ))}
       </ul>
-      <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.03] p-8">
-        <p className="text-sm text-zinc-500">File</p>
-        <p className="mb-6 font-mono text-cyan-300">{path}</p>
-        <p className="text-sm text-zinc-500">Tương ứng với</p>
-        <p className="mb-6 break-all font-mono text-3xl font-bold">{url}</p>
-        <p className="text-zinc-400">{note}</p>
+      <div className="flex flex-col justify-center rounded-xl border border-white/10 bg-[#0a0a0a] p-8">
+        <p className="text-sm text-neutral-500">File</p>
+        <p className="mb-6 font-mono text-[#52a8ff]">{path}</p>
+        <p className="text-sm text-neutral-500">Tương ứng với</p>
+        <p className="mb-6 break-all font-mono text-3xl font-semibold">{url}</p>
+        <p className="text-neutral-400">{note}</p>
       </div>
     </div>
   );
